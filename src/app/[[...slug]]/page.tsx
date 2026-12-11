@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import SectionRenderer from "@/components/SectionRenderer";
 import { WordPressContent } from "@/components/wp-content";
 import { WordPressErrorCard } from "@/components/wp-error";
@@ -121,14 +122,16 @@ export async function generateMetadata(
   }
 }
 
-export default async function DynamicWordPressPage(
-  props: PageProps<"/[[...slug]]">
-) {
+async function DynamicWordPressPageContent({
+  params,
+}: {
+  params: PageProps<"/[[...slug]]">["params"];
+}) {
   if (!isWordPressConfigured()) {
     return <SetupGuide />;
   }
 
-  const { slug } = await props.params;
+  const { slug } = await params;
   const segments = slug ?? [];
   const isHomeRoute = segments.length === 0;
   const pathname = isHomeRoute ? "/" : `/${segments.join("/")}/`;
@@ -220,5 +223,15 @@ export default async function DynamicWordPressPage(
         </section>
       )}
     </>
+  );
+}
+
+export default function DynamicWordPressPage(
+  props: PageProps<"/[[...slug]]">
+) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "40vh" }} />}>
+      <DynamicWordPressPageContent params={props.params} />
+    </Suspense>
   );
 }

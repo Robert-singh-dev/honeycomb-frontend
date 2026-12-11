@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
   SingleBlogView,
   type RelatedArticleCard,
@@ -82,9 +83,11 @@ export async function generateMetadata(
   }
 }
 
-export default async function SingleBlogPostPage(
-  props: PageProps<"/blog/[slug]">
-) {
+async function SingleBlogPostContent({
+  params,
+}: {
+  params: PageProps<"/blog/[slug]">["params"];
+}) {
   if (!isWordPressConfigured()) {
     return (
       <section className="py-5">
@@ -95,7 +98,7 @@ export default async function SingleBlogPostPage(
     );
   }
 
-  const { slug } = await props.params;
+  const { slug } = await params;
 
   let post: WordPressPost | null = null;
   let errorMessage: string | null = null;
@@ -209,5 +212,15 @@ export default async function SingleBlogPostPage(
       viewAllHref="/blog/"
       relatedItemBasePath="/blog"
     />
+  );
+}
+
+export default function SingleBlogPostPage(
+  props: PageProps<"/blog/[slug]">
+) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "40vh" }} />}>
+      <SingleBlogPostContent params={props.params} />
+    </Suspense>
   );
 }

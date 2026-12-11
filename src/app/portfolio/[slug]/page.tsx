@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
   SingleBlogView,
   type RelatedArticleCard,
@@ -83,9 +84,11 @@ export async function generateMetadata(
   }
 }
 
-export default async function SinglePortfolioPage(
-  props: PageProps<"/portfolio/[slug]">
-) {
+async function SinglePortfolioContent({
+  params,
+}: {
+  params: PageProps<"/portfolio/[slug]">["params"];
+}) {
   if (!isWordPressConfigured()) {
     return (
       <section className="py-5">
@@ -96,7 +99,7 @@ export default async function SinglePortfolioPage(
     );
   }
 
-  const { slug } = await props.params;
+  const { slug } = await params;
 
   let item: WordPressPortfolioItem | null = null;
   let errorMessage: string | null = null;
@@ -220,5 +223,15 @@ export default async function SinglePortfolioPage(
       viewAllHref="/portfolio/"
       relatedItemBasePath="/portfolio"
     />
+  );
+}
+
+export default function SinglePortfolioPage(
+  props: PageProps<"/portfolio/[slug]">
+) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "40vh" }} />}>
+      <SinglePortfolioContent params={props.params} />
+    </Suspense>
   );
 }
