@@ -1,0 +1,135 @@
+/* ===================================================
+   Layout: Awards
+   File:   template-parts/flexible/awards/awards.css
+=================================================== */
+
+/* ==========================================
+   Awards Section Styles
+   ========================================== */
+
+.aw {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 32px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 3cqi, 40px);
+}
+
+.aw>.eyebrow {
+  margin-top: clamp(8px, .9cqi, 13px);
+}
+
+.aw-t {
+  font-family: var(--fd);
+  font-size: clamp(24px, 2.5cqi, 36px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  font-weight: 500;
+  text-wrap: pretty;
+  max-width: 900px;
+}
+
+.awards-swiper,
+.logos {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: clamp(28px, 3cqi, 40px);
+  overflow: hidden;
+  padding-block: 8px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.logos {
+  display: flex;
+  gap: 16px;
+}
+
+.awards-swiper .swiper-wrapper {
+  display: flex;
+  align-items: center;
+  -webkit-transition-timing-function: linear !important;
+  -o-transition-timing-function: linear !important;
+  transition-timing-function: linear !important;
+  will-change: transform;
+}
+
+.awards-swiper.marquee-mode .swiper-wrapper {
+  animation: awardsMarquee 26s linear infinite;
+  width: max-content;
+}
+
+.awards-swiper.marquee-mode:hover .swiper-wrapper {
+  animation-play-state: paused;
+}
+
+@keyframes awardsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-slot {
+  flex: 0 0 clamp(150px, 15cqi, 180px);
+  width: clamp(150px, 15cqi, 180px);
+/*   height: clamp(66px, 5.6cqi, 76px); */
+	height:auto;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, .08);
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, .58);
+  letter-spacing: .04em;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+
+.logo-slot:hover {
+  border-color: rgba(92, 72, 156, .25);
+}
+
+.logo-slot img {
+  max-height: 120px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+
+  opacity: 1;
+  transition: filter .3s, opacity .3s;
+}
+
+.aw > div {
+    min-width: 0;
+}
+
+.aw .awards-swiper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.aw .awards-swiper > .swiper-wrapper {
+    transition-timing-function: linear;
+}
+
+/* Responsive Container Queries */
+@container page (max-width: 960px) {
+  .aw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

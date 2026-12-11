@@ -1,0 +1,237 @@
+/* CreativeDesign/03-our-work/style.css - Section-specific styles */
+
+/* 03 OUR WORK SECTION */
+section.sec:has(.bwk-head) .bwk-head {
+  display: grid;
+  grid-template-columns: auto 1px minmax(0, 1fr) auto;
+  gap: clamp(24px, 4.2cqi, 62px);
+  align-items: center;
+  margin-top: 18px;
+}
+
+section.sec:has(.bwk-head) .bwk-head .h2 {
+  margin-top: 0;
+}
+
+section.sec:has(.bwk-head) .bwk-head .h2 .l {
+  display: block;
+}
+
+section.sec:has(.bwk-head) .bwk-head .h2 .p {
+  color: var(--purple);
+}
+
+section.sec:has(.bwk-head) .bwk-rule {
+  align-self: stretch;
+  background: var(--line);
+  width: 1px;
+}
+
+section.sec:has(.bwk-head) .bwk-copy p {
+  font-size: clamp(17px, 1.45cqi, 21px);
+  line-height: 1.45;
+  color: rgba(0, 0, 0, .8);
+  max-width: 22em;
+  text-wrap: pretty;
+}
+
+section.sec:has(.bwk-head) .bwk-copy .btn {
+  margin-top: clamp(18px, 2cqi, 28px);
+}
+
+section.sec:has(.bwk-head) .bwk-grid {
+  max-width: 1640px;
+  margin: clamp(40px, 4.6cqi, 70px) auto 0;
+  padding-inline: clamp(12px, 2.6cqi, 40px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5cqi, 22px);
+}
+
+section.sec:has(.bwk-head) .bwc {
+  --r: clamp(20px, 2cqi, 28px);
+  --nh: clamp(26px, 2.75cqi, 40px);
+  --ph: 39%;
+  --pnl: #FFFEF9;
+  position: relative;
+  display: block;
+  aspect-ratio: .778;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--strip);
+  box-shadow: 0 30px 50px -36px rgba(40, 30, 20, .45);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  color:#000
+}
+
+section.sec:has(.bwk-head) .bwc:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 60px -36px rgba(40, 30, 20, .55);
+}
+
+section.sec:has(.bwk-head) .bwc-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% - var(--ph) + var(--nh));
+  overflow: hidden;
+}
+
+section.sec:has(.bwk-head) .bwc-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.1s var(--ease);
+}
+
+section.sec:has(.bwk-head) .bwc:hover .bwc-img img {
+  scale: 1.05;
+}
+
+section.sec:has(.bwk-head) .bwc-pnl {
+  position: absolute;
+  isolation: isolate;
+  left: clamp(14px, 1.75cqi, 26px);
+  right: 0;
+  bottom: 0;
+  height: var(--ph);
+  padding: calc(var(--nh) * .68) clamp(20px, 2.8cqi, 40px) clamp(20px, 2.4cqi, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+section.sec:has(.bwk-head) .bwc-pnl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--nh);
+  background: var(--pnl);
+  border-radius: 0 0 0 var(--r);
+}
+
+section.sec:has(.bwk-head) .bwc-tab {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 76%;
+  height: calc(var(--nh) + 1px);
+  background: var(--pnl);
+  border-radius: var(--r) calc(var(--nh) / 2) 0 0;
+}
+
+section.sec:has(.bwk-head) .bwc-pnl::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 76%;
+  top: calc(var(--nh) / 2);
+  width: calc(var(--nh) / 2 + 1px);
+  height: calc(var(--nh) / 2 + 1px);
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--nh) / 2 - .5px), var(--pnl) calc(var(--nh) / 2));
+}
+
+section.sec:has(.bwk-head) .bwc-chip {
+  display: inline-flex;
+  align-items: center;
+  height: clamp(26px, 2.2cqi, 32px);
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--lav);
+  color: var(--purple);
+  font-size: clamp(13px, 1.15cqi, 16px);
+  font-weight: 500;
+}
+
+section.sec:has(.bwk-head) .bwc-pnl h3 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(24px, 2.35cqi, 35px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  margin-top: clamp(12px, 1.4cqi, 20px);
+}
+
+section.sec:has(.bwk-head) .bwc-pnl p {
+  font-size: clamp(15px, 1.3cqi, 19px);
+  line-height: 1.45;
+  color: rgba(0, 0, 0, .78);
+  margin-top: clamp(8px, .9cqi, 12px);
+  max-width: 17em;
+  padding-right: 36px;
+  text-wrap: pretty;
+}
+
+section.sec:has(.bwk-head) .bwc-ar {
+  position: absolute;
+  right: clamp(20px, 2.6cqi, 38px);
+  bottom: clamp(20px, 2.4cqi, 34px);
+  width: 26px;
+  height: 26px;
+  color: #000;
+  transition: transform .3s var(--ease);
+}
+
+section.sec:has(.bwk-head) .bwc:hover .bwc-ar {
+  transform: translateX(5px);
+}
+
+/* RESPONSIVE */
+@container page (min-width: 1101px) {
+  section.sec:has(.bwk-head)#work { padding-bottom: calc(clamp(72px, 8.5cqi, 128px) + 45px); }
+  section.sec:has(.bwk-head)#work .bwk-copy p { width: 429px; }
+}
+
+@media (min-width: 1101px) {
+  section.sec:has(.bwk-head)#work { padding-bottom: calc(clamp(72px, 8.5cqi, 128px) + 45px); }
+  section.sec:has(.bwk-head)#work .bwk-copy p { width: 429px; }
+}
+
+@container page (max-width: 1100px) {
+  section.sec:has(.bwk-head) .bwc { --ph: 43%; }
+  section.sec:has(.bwk-head) .bwc-pnl p { max-width: none; }
+}
+
+@media (max-width: 1100px) {
+  section.sec:has(.bwk-head) .bwc { --ph: 43%; }
+  section.sec:has(.bwk-head) .bwc-pnl p { max-width: none; }
+}
+
+@container page (max-width: 960px) {
+  section.sec:has(.bwk-head) .bwk-head { grid-template-columns: minmax(0, 1fr) auto; gap: 22px 32px; }
+  section.sec:has(.bwk-head) .bwk-rule { display: none; }
+  section.sec:has(.bwk-head) .bwk-head > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 960px) {
+  section.sec:has(.bwk-head) .bwk-head { grid-template-columns: minmax(0, 1fr) auto; gap: 22px 32px; }
+  section.sec:has(.bwk-head) .bwk-rule { display: none; }
+  section.sec:has(.bwk-head) .bwk-head > :first-child { grid-column: 1 / -1; }
+}
+
+@container page (max-width: 860px) {
+  section.sec:has(.bwk-head) .bwk-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 20px; }
+}
+
+@media (max-width: 860px) {
+  section.sec:has(.bwk-head) .bwk-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; gap: 20px; }
+}
+
+@container page (max-width: 640px) {
+  section.sec:has(.bwk-head) .bwk-head { grid-template-columns: minmax(0, 1fr); }
+  section.sec:has(.bwk-head) .bwk-copy .btn { width: 100%; }
+  section.sec:has(.bwk-head) .bwk-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-inline: var(--pad); }
+  section.sec:has(.bwk-head) .bwc { aspect-ratio: .86; --ph: 40%; }
+}
+
+@media (max-width: 640px) {
+  section.sec:has(.bwk-head) .bwk-head { grid-template-columns: minmax(0, 1fr); }
+  section.sec:has(.bwk-head) .bwk-copy .btn { width: 100%; }
+  section.sec:has(.bwk-head) .bwk-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-inline: var(--pad); }
+  section.sec:has(.bwk-head) .bwc { aspect-ratio: .86; --ph: 40%; }
+}

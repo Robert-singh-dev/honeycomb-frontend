@@ -1,0 +1,34 @@
+/* ===================================================
+   Layout: Work-About
+   File:   template-parts/flexible/work_about/work_about.css
+=================================================== */
+
+/* CaseStudyAnamala/03-about/style.css - Section-specific styles */
+
+/* 03 ABOUT */
+.csx-s {
+  padding-block: clamp(40px, 4.4cqi, 64px);
+}
+
+.csx-about {
+  padding-top: clamp(48px, 5cqi, 72px);
+}
+
+.csx-about .csx-p {
+  max-width: 54em;
+  margin-top: clamp(14px, 1.4cqi, 20px);
+}
+
+.csx-p {
+  font-size: clamp(16.5px, 1.3cqi, 19px);
+  line-height: 1.58;
+  color: rgba(0, 0, 0, 0.84);
+  text-wrap: pretty;
+}
+
+.csx-hr {
+  border: 0;
+  height: 1px;
+  margin: 0;
+  background: var(--line);
+}

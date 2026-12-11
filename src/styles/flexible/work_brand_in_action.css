@@ -1,0 +1,103 @@
+/* CaseStudyAnamala/07-brand-in-action/style.css - Section-specific styles */
+
+/* 07 BRAND IN ACTION */
+.csx-s {
+  padding-block: clamp(40px, 4.4cqi, 64px);
+}
+
+.csx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4.9fr) 1px minmax(0, 7.1fr);
+  column-gap: clamp(28px, 3.4cqi, 52px);
+  align-items: center;
+}
+
+.csx-h {
+  margin-top: clamp(14px, 1.4cqi, 20px);
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(30px, 2.9cqi, 42px);
+  line-height: 1.06;
+  letter-spacing: -.03em;
+}
+
+.csx-h .l {
+  display: block;
+}
+
+.csx-h .p {
+  color: var(--purple);
+}
+
+.csx-rule {
+  align-self: stretch;
+  width: 1px;
+  background: var(--line);
+}
+
+.csx-p {
+  font-size: clamp(16.5px, 1.3cqi, 19px);
+  line-height: 1.58;
+  color: rgba(0, 0, 0, 0.84);
+  text-wrap: pretty;
+}
+
+.csx-gal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.4cqi, 22px);
+  margin-top: clamp(36px, 3.8cqi, 56px);
+}
+
+.csx-gal figure {
+  margin: 0;
+  aspect-ratio: 1.32;
+  border-radius: clamp(16px, 1.7cqi, 24px);
+  overflow: hidden;
+  background: #EDE6DA;
+  box-shadow: 0 26px 44px -34px rgba(40, 30, 20, 0.45);
+}
+
+.csx-gal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.1s var(--ease);
+}
+
+.csx-gal figure:hover img {
+  scale: 1.04;
+}
+
+/* Responsive adjustments */
+@container page (max-width: 960px) {
+  .csx-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .csx-rule {
+    display: none;
+  }
+}
+
+@container page (max-width: 640px) {
+  .csx-gal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .csx-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .csx-rule {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .csx-gal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

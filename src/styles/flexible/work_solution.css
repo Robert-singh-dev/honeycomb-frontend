@@ -1,0 +1,76 @@
+/* ===================================================
+   Layout: Work-Solution
+   File:   template-parts/flexible/work_solution/work_solution.css
+=================================================== */
+
+/* CaseStudyAnamala/06-solution/style.css - Section-specific styles */
+
+/* 06 THE SOLUTION */
+.csx-s {
+  padding-block: clamp(40px, 4.4cqi, 64px);
+}
+
+.csx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4.9fr) 1px minmax(0, 7.1fr);
+  column-gap: clamp(28px, 3.4cqi, 52px);
+  align-items: center;
+}
+
+.csx-h {
+  margin-top: clamp(14px, 1.4cqi, 20px);
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(30px, 2.9cqi, 42px);
+  line-height: 1.06;
+  letter-spacing: -.03em;
+}
+
+.csx-h .l {
+  display: block;
+}
+
+.csx-h .p {
+  color: var(--purple);
+}
+
+.csx-rule {
+  align-self: stretch;
+  width: 1px;
+  background: var(--line);
+}
+
+.csx-p {
+  font-size: clamp(16.5px, 1.3cqi, 19px);
+  line-height: 1.58;
+  color: rgba(0, 0, 0, 0.84);
+  text-wrap: pretty;
+}
+
+.csx-hr {
+  border: 0;
+  height: 1px;
+  margin: 0;
+  background: var(--line);
+}
+
+/* Responsive adjustments */
+@container page (max-width: 960px) {
+  .csx-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .csx-rule {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .csx-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .csx-rule {
+    display: none;
+  }
+}

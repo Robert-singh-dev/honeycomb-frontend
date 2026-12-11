@@ -1,0 +1,132 @@
+/* ===================================================
+   Layout: Faqs
+   File:   template-parts/flexible/faqs/faqs.css
+=================================================== */
+
+/* ==========================================
+   FAQs Section Styles
+   ========================================== */
+
+.faq-sec {
+  padding-top: clamp(48px, 5cqi, 80px);
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 4.4cqi, 72px);
+  align-items: start;
+}
+
+.faq-l {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.faq-l .bl-h {
+  margin-top: 0;
+}
+
+.faq-r {
+  border-top: 1.5px solid #000;
+}
+
+.qa {
+  border-bottom: 1px solid var(--line);
+}
+
+.qa h3 {
+  font: inherit;
+}
+
+.qa-b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 0;
+  font-family: var(--fd);
+  font-size: clamp(19px, 1.7cqi, 23px);
+  font-weight: 550;
+  letter-spacing: -.012em;
+  line-height: 1.25;
+}
+
+.qa-pl {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--surf);
+  transition: transform .4s var(--ease), background-color .3s;
+}
+
+.qa.on .qa-pl {
+  background: var(--amber);
+}
+
+.qa-pl .ic {
+  transition: transform .4s var(--ease);
+}
+
+.qa.on .qa-pl .ic {
+  transform: rotate(45deg);
+}
+
+.qa-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+  min-height: 0;
+}
+
+.qa.on .qa-a {
+  grid-template-rows: 1fr;
+}
+
+.qa-a>div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear .45s;
+  min-height: 0;
+}
+
+.qa.on .qa-a>div {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.qa-a p {
+  padding: 0 64px 26px 0;
+  color: var(--muted);
+}
+
+@media (min-width:767px){
+	.sec.faq-sec {
+    padding-top: 0;
+}
+}
+/* Responsive Container Queries */
+@container page (max-width: 960px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-l {
+    position: static;
+  }
+}
+
+@container page (max-width: 640px) {
+  .qa-a p {
+    padding-right: 0;
+  }
+}

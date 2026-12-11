@@ -1,0 +1,296 @@
+/* CreativeDesign/04-components/style.css - Section-specific styles */
+
+/* 04 COMPONENTS SECTION */
+.dsv .dsv-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 1px minmax(0, .95fr);
+  gap: clamp(28px, 4.6cqi, 68px);
+  align-items: center;
+}
+
+.dsv .dsv-h {
+  margin-top: clamp(20px, 2.2cqi, 30px);
+}
+
+/* .dsv-h .l {
+  display: block;
+} */
+
+.dsv .dsv-h .p {
+  color: var(--purple);
+}
+
+.dsv .dsv-rule {
+  width: 2px;
+  height: clamp(76px, 7.2cqi, 104px);
+  background: var(--line);
+}
+
+.dsv .dsv-lead {
+  max-width: 30em;
+}
+
+.dsv .dsv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 353fr) 1px minmax(0, 485fr) minmax(0, 318fr);
+  column-gap: clamp(20px, 2.4cqi, 34px);
+  align-items: start;
+  margin-top: clamp(44px, 6.4cqi, 92px);
+}
+
+.dsv .dsv-list {
+  display: grid;
+  gap: clamp(10px, 1.2cqi, 17px);
+}
+
+.dsv .dsv-btn {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(26px, 2.45cqi, 36px) minmax(0, 1fr) 22px;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(62px, 5.8cqi, 84px);
+  padding: 10px clamp(16px, 1.5cqi, 22px) 10px clamp(18px, 2cqi, 29px);
+  border-radius: clamp(14px, 1.2cqi, 17px);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .075);
+  text-align: left;
+  color: #000;
+  transition: background-color .35s, box-shadow .35s, color .35s;
+}
+
+.dsv .dsv-btn:hover:not(.on) {
+  background: #FFFEF9;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .13), 0 16px 28px -24px rgba(0, 0, 0, .3);
+}
+
+.dsv .dsv-btn.on {
+  background: var(--purple);
+  color: var(--paper);
+  box-shadow: 0 24px 38px -26px rgba(92, 72, 156, .8);
+}
+
+.dsv .dsv-ic {
+  display: grid;
+  place-items: center;
+  transition: color .35s;
+}
+
+.dsv .dsv-ic .ic {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  stroke-width: 1.7;
+}
+
+.dsv .dsv-btn.on .dsv-ic {
+  color: var(--paper) !important;
+}
+
+.dsv .dsv-nm {
+  padding: 0 12px 0 clamp(16px, 2.4cqi, 35px);
+  font-family: var(--fd);
+  font-weight: 600;
+  font-size: clamp(17px, 1.5cqi, 22px);
+  line-height: 1.18;
+  letter-spacing: -.015em;
+}
+
+.dsv .dsv-go {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+  transition: transform .3s var(--ease);
+}
+
+.dsv .dsv-btn:hover .dsv-go,
+.dsv .dsv-btn.on .dsv-go {
+  transform: translateX(3px);
+}
+
+.dsv .dsv-div {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+}
+
+.dsv .dsv-txt {
+  display: grid;
+}
+
+.dsv .dsv-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .4s ease, transform .6s var(--ease), visibility 0s linear .4s;
+}
+
+.dsv .dsv-item.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .45s ease .05s, transform .6s var(--ease), visibility 0s;
+}
+
+.dsv .dsv-chip {
+  display: inline-flex;
+  padding: clamp(8px, .75cqi, 11px) clamp(12px, 1.2cqi, 17px);
+  border-radius: 8px;
+  background: #E9E4F5;
+  color: #1E1838;
+  font-size: clamp(13px, 1.1cqi, 16px);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.dsv .dsv-st {
+  margin-top: clamp(22px, 2.6cqi, 36px);
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(26px, 2.75cqi, 40px);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+
+.dsv .dsv-st em {
+  font-style: normal;
+/*   color: var(--purple); */
+}
+
+.dsv .dsv-art {
+  position: relative;
+  padding-top: 13.4%;
+}
+
+.dsv .dsv-ph {
+  position: relative;
+  aspect-ratio: 372 / 506;
+  border-radius: clamp(18px, 2cqi, 28px);
+  background: #E9D6B9;
+  box-shadow: 0 44px 70px -50px rgba(60, 40, 20, .6);
+}
+
+.dsv .dsv-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .55s ease, transform 1.1s var(--ease);
+}
+
+.dsv .dsv-img.on {
+  opacity: 1;
+  transform: none;
+}
+
+.dsv .dsv-sq {
+  position: absolute;
+  bottom: 100%;
+  display: block;
+  pointer-events: none;
+  transition: transform .7s var(--ease);
+}
+
+.dsv .dsv-sq.q1 {
+  z-index: 2;
+  left: 18.8%;
+  width: 22.6%;
+  aspect-ratio: 84 / 91;
+  margin-bottom: -15.3%;
+  border-radius: clamp(6px, .7cqi, 10px);
+  background: rgba(250, 246, 238, .93);
+}
+
+.dsv .dsv-sq.q2 {
+  z-index: 1;
+  left: 40.9%;
+  width: 15%;
+  aspect-ratio: 1;
+  border-radius: clamp(4px, .45cqi, 6px);
+  background: var(--amber);
+}
+
+.dsv .dsv-sq.q3 {
+  left: 55.9%;
+  width: 14.8%;
+  aspect-ratio: 1;
+  margin-bottom: 13.7%;
+  border-radius: clamp(4px, .45cqi, 6px);
+  background: var(--orange);
+}
+
+.dsv .dsv-art:hover .dsv-sq.q2 { transform: translate(2px, -2px); }
+.dsv .dsv-art:hover .dsv-sq.q3 { transform: translate(5px, -5px); }
+
+section#components {
+    padding: 50px 0;
+}
+/* RESPONSIVE */
+@container page (max-width: 1100px) {
+  .dsv .dsv-head { grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, .75fr); }
+  .dsv .dsv-body { grid-template-columns: minmax(0, 33fr) minmax(0, 38fr) minmax(0, 27fr); }
+  .dsv .dsv-div { display: none; }
+  .dsv .dsv-st { font-size: clamp(24px, 3cqi, 34px); }
+}
+
+@media (max-width: 1100px) {
+  .dsv .dsv-head { grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, .75fr); }
+  .dsv .dsv-body { grid-template-columns: minmax(0, 33fr) minmax(0, 38fr) minmax(0, 27fr); }
+  .dsv .dsv-div { display: none; }
+  .dsv .dsv-st { font-size: clamp(24px, 3cqi, 34px); }
+}
+
+@container page (max-width: 860px) {
+  .dsv .dsv-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .dsv .dsv-rule { display: none; }
+  .dsv .dsv-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    grid-template-areas: "l a" "t a";
+    row-gap: clamp(30px, 5cqi, 44px);
+    column-gap: clamp(24px, 4cqi, 36px);
+  }
+  .dsv .dsv-list { grid-area: l; }
+  .dsv .dsv-txt { grid-area: t; }
+  .dsv .dsv-art { grid-area: a; width: 100%; max-width: 340px; justify-self: end; }
+  .dsv .dsv-st { font-size: clamp(24px, 3.6cqi, 30px); }
+}
+
+@media (max-width: 860px) {
+  .dsv .dsv-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .dsv .dsv-rule { display: none; }
+  .dsv .dsv-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    grid-template-areas: "l a" "t a";
+    row-gap: clamp(30px, 5cqi, 44px);
+    column-gap: clamp(24px, 4cqi, 36px);
+  }
+  .dsv .dsv-list { grid-area: l; }
+  .dsv .dsv-txt { grid-area: t; }
+  .dsv .dsv-art { grid-area: a; width: 100%; max-width: 340px; justify-self: end; }
+  .dsv .dsv-st { font-size: clamp(24px, 3.6cqi, 30px); }
+}
+
+@container page (max-width: 640px) {
+  .dsv .dsv-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "l" "t" "a"; row-gap: 30px; }
+  .dsv .dsv-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dsv .dsv-btn { min-height: 62px; padding: 8px 16px 8px 18px; }
+  .dsv .dsv-nm { padding-left: 16px; font-size: 18px; }
+  .dsv .dsv-st { font-size: clamp(25px, 7.2cqi, 30px); margin-top: 18px; }
+  .dsv .dsv-art { max-width: 340px; width: 100%; justify-self: start; padding-top: 29%; }
+}
+
+@media (max-width: 640px) {
+  .dsv .dsv-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "l" "t" "a"; row-gap: 30px; }
+  .dsv .dsv-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dsv .dsv-btn { min-height: 62px; padding: 8px 16px 8px 18px; }
+  .dsv .dsv-nm { padding-left: 16px; font-size: 18px; }
+  .dsv .dsv-st { font-size: clamp(25px, 7.2vw, 30px); margin-top: 18px; }
+  .dsv .dsv-art { max-width: 340px; width: 100%; justify-self: start; padding-top: 29%; }
+}

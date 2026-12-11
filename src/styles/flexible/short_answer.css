@@ -1,0 +1,66 @@
+/* ===================================================
+   Layout: Short Answer
+   File:   template-parts/flexible/short_answer/short_answer.css
+=================================================== */
+
+/* BrandingServices/02-short-answer/style.css - Section-specific styles */
+
+/* short answer */
+section.bi {
+  padding-block: clamp(56px, 6cqi, 96px);
+}
+
+section.bi .bi-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: clamp(28px, 3cqi, 44px);
+}
+
+section.bi .bi-in::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  right: var(--pad);
+  height: 1px;
+  background: var(--line);
+}
+
+section.bi .bi-in > .eyebrow {
+  margin-top: clamp(8px, 1cqi, 14px);
+}
+
+section.bi .bi-t {
+  font-family: var(--fd);
+  font-weight: 500;
+  font-size: clamp(25px, 2.7cqi, 40px);
+  line-height: 1.2;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+  max-width: 26em;
+}
+
+section.bi .bi-t .hl {
+  color: var(--purple);
+  font-weight: 650;
+}
+
+/* Responsive */
+@container page (max-width: 960px) {
+  section.bi .bi-in { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 960px) {
+  section.bi .bi-in { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container page (max-width: 640px) {
+  section.bi .bi-t { font-size: 22px; line-height: 1.28; }
+  section.bi .bi-in { gap: 18px; }
+}
+@media (max-width: 640px) {
+  section.bi .bi-t { font-size: 22px; line-height: 1.28; }
+  section.bi .bi-in { gap: 18px; }
+}

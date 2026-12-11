@@ -1,0 +1,235 @@
+/* ===================================================
+   Layout: Industries
+   File:   template-parts/flexible/industries/industries.css
+=================================================== */
+
+/* ==========================================
+   Industries Section Styles
+   ========================================== */
+
+.ind-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: end;
+}
+#industries a.tlink {
+    color: white;
+}
+.ind {
+  display: flex;
+  gap: 12px;
+  height: clamp(460px, 40cqi, 560px);
+  margin-top: clamp(36px, 4cqi, 60px);
+}
+
+.ip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: flex-grow .65s var(--ease), background-color .45s, color .45s;
+  will-change: flex-grow, background-color;
+}
+
+.ip.on {
+  flex-grow: 3.6;
+}
+
+.ip-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px;
+  width: 100%;
+}
+
+.ip.on .ip-btn {
+  pointer-events: none;
+}
+
+.ip-n {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.ip-vert {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--fd);
+  font-size: clamp(20px, 1.8cqi, 25px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: opacity .3s;
+}
+
+.ip.on .ip-vert {
+  opacity: 0;
+}
+
+.pxi {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.pxi i {
+  aspect-ratio: 1;
+  border-radius: 14%;
+  transition: background-color .45s;
+}
+
+.ip-icon {
+  position: absolute;
+  z-index: 2;
+  top: 58px;
+  left: 22px;
+  width: 56px;
+  pointer-events: none;
+  transition: left .65s var(--ease), top .65s var(--ease), width .65s var(--ease);
+  will-change: left, top, width;
+}
+
+.ip.on .ip-icon {
+  left: calc(100% - 28px - clamp(110px, 11cqi, 150px));
+  top: 28px;
+  width: clamp(110px, 11cqi, 150px);
+}
+
+.ip-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: min(420px, 100%);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity .3s, transform .4s var(--ease);
+}
+
+.ip.on .ip-body {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity .4s .18s, transform .5s var(--ease) .18s;
+}
+
+.ip-body h3 {
+  font-family: var(--fd);
+  font-size: clamp(30px, 3cqi, 44px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.ip-body ul {
+  display: grid;
+  gap: 10px;
+}
+
+.ip-body li {
+  display: flex;
+  gap: 12px;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+
+.ip-body li i {
+  width: 9px;
+  height: 9px;
+  margin-top: 8px;
+  flex: none;
+  border-radius: 2px;
+}
+
+.ip-body strong {
+  font-weight: 700;
+}
+
+/* @media (min-width:767px){
+	.pad-adj .sec {
+    padding-top: 0;
+}
+} */
+
+/* Responsive Container Queries */
+@container page (max-width: 960px) {
+  .ind-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container page (max-width: 860px) {
+  .ind {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .ip {
+    flex: none;
+    min-height: 76px;
+  }
+
+  .ip-btn {
+    position: relative;
+    inset: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    min-height: 76px;
+    padding: 18px 84px 18px 20px;
+  }
+
+  .ip.on .ip-btn {
+    pointer-events: auto;
+  }
+
+  .ip-vert {
+    writing-mode: horizontal-tb;
+    transform: none;
+    white-space: normal;
+  }
+
+  .ip.on .ip-vert {
+    opacity: 1;
+  }
+
+  .ip-icon,
+  .ip.on .ip-icon {
+    left: auto;
+    right: 20px;
+    top: 18px;
+    width: 40px;
+  }
+
+  .ip-body {
+    position: relative;
+    inset: auto;
+    min-width: 0;
+    padding: 0 20px 24px;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .ip-body h3 {
+    display: none;
+  }
+
+  .ip:not(.on) .ip-body {
+    display: none;
+  }
+}
