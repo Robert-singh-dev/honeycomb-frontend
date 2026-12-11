@@ -7,7 +7,13 @@ import {
 } from "@/lib/site-config";
 import type { PageSection } from "@/types/sections";
 
-const SHOULD_USE_CACHE = process.env.WORDPRESS_ENABLE_CACHE === "true";
+const ENABLE_CACHE_ENV = process.env.WORDPRESS_ENABLE_CACHE?.trim().replace(
+  /^["']|["']$/g,
+  ""
+);
+const SHOULD_USE_CACHE =
+  ENABLE_CACHE_ENV === "true" ||
+  (process.env.NODE_ENV === "production" && ENABLE_CACHE_ENV !== "false");
 
 const UNEXPOSED_SECTION_LAYOUTS = new Set([
   "graphic_works",

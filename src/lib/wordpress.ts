@@ -183,7 +183,13 @@ function buildAuthHeader(): string | undefined {
   return `Basic ${credentials}`;
 }
 
-const SHOULD_USE_CACHE = process.env.WORDPRESS_ENABLE_CACHE === "true";
+const ENABLE_CACHE_ENV = process.env.WORDPRESS_ENABLE_CACHE?.trim().replace(
+  /^["']|["']$/g,
+  ""
+);
+const SHOULD_USE_CACHE =
+  ENABLE_CACHE_ENV === "true" ||
+  (process.env.NODE_ENV === "production" && ENABLE_CACHE_ENV !== "false");
 
 export function formatWordPressError(error: unknown): string {
   const baseUrl = getWordPressBaseUrl();
